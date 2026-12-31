@@ -1,5 +1,7 @@
 # Loon Tailscale 外部反射（替代 reflect 回环 / LocalDevVPN）
 
+> **这是一个给个人 AI 助理用的 skill。** Loon 刚支持 MCP，助理可以直接读写 Loon 配置。把这个仓库链接发给你的 AI 助理，让它读 `SKILL.md`，它就能按流程帮你把反射主机和 Loon 配置好，你只需要跑 sudo 安装、在 Tailscale 后台批准路由。手动部署的说明在下面，原理和排障也都在。
+
 Loon 3.5.4 起移除了 IP Rewrite，旧的 `10.7.0.1 = reflect` 本地回环配置导入不报错但已经不生效。依赖这个回环的东西——SideStore 刷新是最常见的——只能切 LocalDevVPN，但 iOS 同一时间只有一个 VPN，切过去就失去 Loon 代理（比如 SideStore 里直接从 GitHub 更新应用），而且 LocalDevVPN 已从 App Store 下架。
 
 这个仓库把回环反射移到 tailnet 里一台常开的 Linux 服务器上：**Tailscale + 一台服务器**，Loon 保持唯一 VPN，`10.7.0.1` 的流量经服务器反射回 iPhone 本身。任何依赖 `10.7.0.1` 回环的场景都适用，不限于 SideStore。
@@ -97,3 +99,8 @@ sudo systemctl daemon-reload
 ## License
 
 MIT
+
+## 相关链接
+
+- Loon 官方 Telegram 频道：https://t.me/LoonNews（群组：https://t.me/Loon0x00）
+- Loon 官方文档：https://nsloon.app/docs/intro/
